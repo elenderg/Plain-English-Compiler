@@ -12161,7 +12161,7 @@ To reassign a pointer given a number called byte count:
   Round the byte count up to the nearest power of two.
   Call "kernel32.dll" "HeapReAlloc" with the heap pointer and 8 [heap_zero_memory] and the pointer and the byte count returning the pointer.
 
-To receive a buffer from a socket:
+To receive a string called buffer from a socket:
   Clear the i/o error.
   Clear the buffer.
   Put 8 kilobytes into a buffer size. \ IMPORTANT
@@ -13043,9 +13043,7 @@ To select a row# given a text:
   Put the row# into the text's caret row#.
   Put the row's string's length into the text's caret column#.
 
-
-
-To send a buffer to a socket:
+ To send a string called buffer to a socket:
   Clear the i/o error.
   Put the buffer's first into a pointer.
   Put the buffer's length into a length.
