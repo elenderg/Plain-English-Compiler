@@ -10162,7 +10162,7 @@ To move some things to some other things:
   Put the things' last into the other things' last.
   Clear the things.
 
-To move some twips:
+To move some numbers called twips:
   \Wait for the delay. ***
   Put the context's spot into a line's start.
   Put the context's spot into the line's end.
@@ -10171,25 +10171,25 @@ To move some twips:
   Add the rise times the twips divided by 10000 to the line's end's y.
   Put the line's end into the context's spot.
 
-To move some twips down;
-To move down some twips:
+To move some numbers called twips down;
+To move down some numbers called twips:
   Add the twips to the context's y.
 
-To move some twips to the left;
-To move some twips left;
-To move left some twips:
+To move some numbers called twips to the left;
+To move some numbers called twips left;
+To move left some numbers called twips:
   Subtract the twips from the context's x.
 
-To move some twips to the right;
-To move some twips right;
-To move right some twips:
+To move some numbers called twips to the right;
+To move some numbers called twips right;
+To move right some numbers called twips:
   Add the twips to the context's x.
 
-To move some twips up;
-To move up some twips:
+To move some numbers called twips up;
+To move up some numbers called twips:
   Subtract the twips from the context's y.
 
-To move a vertex down some twips:
+To move a vertex down some numbers called twips:
   Move the vertex given 0 and the twips.
 
 To move a vertex given a pair:
@@ -10200,17 +10200,17 @@ To move a vertex given some numbers called x twips and some numbers called y twi
   Add the x twips to the vertex's x.
   Add the y twips to the vertex's y.
 
-To move a vertex left some twips:
+To move a vertex left some numbers called twips:
   Move the vertex given - the twips and 0.
 
-To move a vertex right some twips:
+To move a vertex right some numbers called twips:
   Move the vertex given the twips and 0.
 
 To move a vertex to a spot:
   If the vertex is nil, exit.
   Put the spot into the vertex's spot.
 
-To move a vertex up some twips:
+To move a vertex up some numbers called twips:
   Move the vertex given 0 and - the twips.
 
 To move a window left:
@@ -13025,10 +13025,6 @@ To scroll a text up one page:
   Subtract the text's row height from the text's y.
   Limit the origin of the text.
 
-
-
-
-
 To select every byte in a text:
   If the text is nil, exit.
   Put 1 and 1 into the text's anchor.
@@ -13631,7 +13627,7 @@ To start at the bottom left corner of a box facing west:
   Face west.
 
 To start at the bottom of a horizontal line:
-  Put the vertical line's end into the context's spot.
+  Put the horizontal line's end into the context's spot.
 
 To start at the bottom right corner of a box facing east:
   Put the box's right-bottom into the context's spot.
@@ -15991,7 +15987,7 @@ To write a number:
 
 To write a number without advancing:
   Convert the number to a string.
-  Write the string without advancing.
+  \Write the string without advancing.
 
 To write some quoras in a box:
   \Draw the box with the red color and the clear color. \ temp ***
