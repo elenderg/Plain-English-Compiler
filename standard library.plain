@@ -10365,7 +10365,7 @@ To normalize a text:
   Normalize the text's box.
 
 To normalize a vertical line:
-  If the line's end is less than the line's start,
+  If the line's end's y is less than the line's start's y,
     Swap the line's end with the line's start.
 
 To null terminate a string:
