@@ -5590,16 +5590,6 @@ To destroy a winhttp request:
   Call "winhttp.dll" "WinHttpCloseHandle" with the winhttp request's session.
   Deallocate the winhttp request.
 
-
-
-
-
-
-
-
-
-
-
 To divide a fraction by another fraction:
   Privatize the other fraction.
   Flip the other fraction.
