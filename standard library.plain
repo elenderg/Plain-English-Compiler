@@ -6140,7 +6140,7 @@ To draw a quarter circle given a size:
 
 To draw a quarter circle between some twips and some other twips wide:
   Pick some third twips between the twips and the other twips.
-  Draw a quarter circle given the third twips.
+  Draw the quarter circle given the third twips.
 
 To draw a quarter circle given a size (counterclockwise):
   Put the size times the pizza pie divided by 48 into a segment length.
