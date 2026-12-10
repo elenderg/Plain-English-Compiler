@@ -197,7 +197,7 @@ A token is a string.
 A top is some twips.
 A twip is a number.
 A unit is a number.
-A url is a string.
+A URL is a string.
 A vertex array is a pointer to a vertex array record.
 A w-param is a number.
 A wave file is a path.
@@ -322,8 +322,6 @@ A console is a thing with
 
 A choice is a thing with a name and a box.
 
-
-
 A box is a record with
   A left coord,
   A top coord,
@@ -430,7 +428,7 @@ An UUID is a record with
   A wyrd called d3,
   8 bytes called d4.
 
-A url record is a record with
+A URL record is a record with
   A scheme string,
   A host name string,
   A path string,
@@ -708,7 +706,7 @@ An item is a record with
   A win32finddata and 
   A handle.
  
-A in_addr is a record with
+A In_Addr is a record with
   A byte called s_b1,
   A byte called s_b2,
   A byte called s_b3,
@@ -887,7 +885,7 @@ A PAINTSTRUCT is a record with
   32 bytes.
 
 A pair is a record with
-   An x number and 
+ An x number and 
  An y number.
 
 A panose is a record with
@@ -2137,7 +2135,7 @@ To append a byte to a string:
   Put the string's first byte pointer plus the saved length into the string's last byte pointer.
   Put the byte into the string's last byte pointer's target.
 
-To append a byte to a string given a count:
+To append a byte to a string given a number called count:
   Privatize the count.
   Loop.
     If the count is less than 1, exit.
@@ -2187,7 +2185,7 @@ To append a string to another string (handling email transparency):
     Append the rider's token to the other string.
   Repeat.
 
-To append a string to another string given a count:
+To append a string to another string given a number called count:
   Privatize the count.
   Loop.
     If the count is less than 1, exit.
@@ -2229,7 +2227,7 @@ To append zeros to a string until its length is a number:
     Append "0" to the string.
   Repeat.
 
-To assign a pointer given a byte count:
+To assign a pointer given a number called byte count:
   If the byte count is 0,
     Void the pointer;
     Exit.
@@ -2276,27 +2274,9 @@ To autoscroll a text given a spot and a flag:
 To beep:
   Call "user32.dll" "MessageBeep" with 0.
 
-To begin a landscape sheet:
-  Make the landscape sheet 11 inches by 8-1/2 inches.
-  Begin a sheet with the landscape sheet.
-
-To begin a landscape sheet given a title string:
-  If the pdf document flag is not set,
-    Clear the landscape sheet;
-    Exit.
-  Make the landscape sheet 11 inches by 8-1/2 inches.
-  Begin the sheet given the box and the title (pdf style).
-
 To begin a portrait sheet:
   Make the portrait sheet 8-1/2 inches by 11 inches.
   Begin a sheet with the portrait sheet.
-
-To begin a portrait sheet given a title string:
-  If the pdf document flag is not set,
-    Clear the portrait sheet;
-    Exit.
-  Make the portrait sheet 8-1/2 inches by 11 inches.
-  Begin the sheet given the box and the title (pdf style).
 
 To begin printing:
   Initialize the printer canvas.
@@ -2898,6 +2878,8 @@ To convert a box to a string:
   Append " " to the string.
   Append the box's bottom to the string.
 
+To convert a byte to a string: exit.
+
 To convert a byte to a nibble:
   Put the byte into the nibble as a byte.
   Uppercase the nibble.
@@ -3036,7 +3018,8 @@ To convert a fraction to a mixed:
   Divide the fraction's numerator by the fraction's denominator giving the mixed's whole number and a remainder.
   Put the remainder and the fraction's denominator into the mixed's fraction.
 
-To convert a fraction to a string given a number: \ converts to a decimal representation with "the number" of places
+To convert a fraction to a string given a number:
+  \ converts to a decimal representation with "the number" of places
   Clear the string.
   If the number is less than 1, exit.
   Put 10 into a value number.
@@ -3044,7 +3027,7 @@ To convert a fraction to a string given a number: \ converts to a decimal repres
   Privatize the fraction.
   If the fraction is negative,
     Set a flag;
-    Se-sign the fraction.
+    De-sign the fraction.
   Multiply the value by the fraction.
   Zero fill the value given the number and append it to the string.
   Put the string's length minus the number plus 1 into a byte#.
@@ -3174,7 +3157,7 @@ To convert a pchar to a string:
     Add 1 to the pchar.
   Repeat.
 
-To convert a pointer and a length to a string:
+To convert a pointer and a number called length to a string:
   Clear the string.
   If the pointer is nil, exit.
   If the length is 0, exit.
@@ -3286,6 +3269,8 @@ To convert a string and an actual font info and an original font info into a buf
   If the substring's first byte pointer is greater than the string's last byte pointer, exit.
   Convert the substring to another pdf string.
   Append the other pdf string to the buffer.
+
+To convert a string to a byte:exit.
 
 To convert a string to a flag:
   If the string is "y",
@@ -3427,20 +3412,20 @@ To convert a string to a wide string and null terminate:
   Convert the string to the wide string.
   Null terminate the wide string.
 
-To convert a url to a url record:
-  Privatize the url.
-  Null terminate the url.
-  Put a urlcomponents' magnitude into the urlcomponents' dwstructsize.
-  Put 1 into the urlcomponents' dwschemelength.
-  Put 1 into the urlcomponents' dwhostnamelength.
-  Put 1 into the urlcomponents' dwurlpathlength.
-  Put 1 into the urlcomponents' dwextrainfolength.
-  Call "wininet.dll" "InternetCrackUrlA" with the url's first and 0 and 0 and the urlcomponents' whereabouts returning a number.
-  Convert the urlcomponents' lpszscheme and the urlcomponents' dwschemelength to the url record's scheme.
-  Convert the urlcomponents' lpszhostname and the urlcomponents' dwhostnamelength to the url record's host name.
-  Convert the urlcomponents' lpszurlpath and the urlcomponents' dwurlpathlength to the url record's path.
-  Convert the urlcomponents' lpszextrainfo and the urlcomponents' dwextrainfolength to the url record's extra.
-  Put the urlcomponents' nport into the url record's port number.
+To convert a URL to a URL record:
+  Privatize the URL.
+  Null terminate the URL.
+  Put a URLcomponents' magnitude into the URLcomponents' dwstructsize.
+  Put 1 into the URLcomponents' dwschemelength.
+  Put 1 into the URLcomponents' dwhostnamelength.
+  Put 1 into the URLcomponents' dwurlpathlength.
+  Put 1 into the URLcomponents' dwextrainfolength.
+  Call "wininet.dll" "InternetCrackUrlA" with the URL's first and 0 and 0 and the URLcomponents' whereabouts returning a number.
+  Convert the URLcomponents' lpszscheme and the URLcomponents' dwschemelength to the URL record's scheme.
+  Convert the URLcomponents' lpszhostname and the URLcomponents' dwhostnamelength to the URL record's host name.
+  Convert the URLcomponents' lpszurlpath and the URLcomponents' dwurlpathlength to the URL record's path.
+  Convert the URLcomponents' lpszextrainfo and the URLcomponents' dwextrainfolength to the URL record's extra.
+  Put the URLcomponents' nport into the URL record's port number.
 
 To convert a wyrd to a nibble string:
   Split the wyrd into a byte and another byte.
@@ -3450,7 +3435,7 @@ To convert a wyrd to a nibble string:
 
 
 
-To copy bytes from a pointer to another pointer for a byte count: \ copy handling overlap with 1 byte moves
+To copy bytes from a pointer to another pointer for a number called byte count: \ copy handling overlap with 1 byte moves
   Intel $8BB508000000. \ mov esi,[ebp+8] \ the pointer
   Intel $8B36. \ mov esi,[esi]
   Intel $8BBD0C000000. \ mov edi,[ebp+12] \ the other pointer
@@ -3597,13 +3582,13 @@ To copy some vertices into some other vertices:
     Append the other vertex to the other vertices.
   Repeat.
 
-To create the connect handle of a winhttp request using  a url record:
+To create the connect handle of a winhttp request using  a URL record:
   If the winhttp request is nil, exit.
-  Convert the url record's host name into a wide string called wide host name and null terminate.
+  Convert the URL record's host name into a wide string called wide host name and null terminate.
   Call "winhttp.dll" "WinHttpConnect" with
     the winhttp request's session and
     the wide host name's first and
-    the url record's port and
+    the URL record's port and
     0
   Returning the winhttp request's connection.
   If the winhttp request's connection is 0,
@@ -3876,8 +3861,8 @@ To create a picture given a gpbitmap:
   Put the gpbitmap into the picture's gpbitmap.
   Adjust the picture (extract boxes from gpbitmap).
 
-To create a picture given a url:
-  Read the url into a buffer.
+To create a picture given a URL:
+  Read the URL into a buffer.
   Create the picture given the buffer.
 
 To create a polygon:
@@ -3889,11 +3874,11 @@ To create a quora:
 To create a refer:
   Allocate memory for the refer.
 
-To create the request handle of a winhttp request using a url record:
+To create the request handle of a winhttp request using a URL record:
   If the winhttp request is nil, exit.
-  Convert the url record's path into a wide string called wide path and null terminate.
+  Convert the URL record's path into a wide string called wide path and null terminate.
   Convert "POST" to a wide string called wide post string and null terminate.
-  If the url record's scheme is "https",
+  If the URL record's scheme is "https",
     Put 8388608 [winhttp_flag_secure] into a secure number.
   Call "winhttp.dll" "WinHttpOpenRequest"
   With the winhttp request's connection
@@ -3916,7 +3901,8 @@ To create a row given a string:
   Allocate memory for the row.
   Put the string into the row's string.
 
-To create a socket given a host string and a port number: \ this guy creates and connects, sets i/o error if there is a problem
+To create a socket given a host string and a port number:
+  \ this guy creates and connects, sets i/o error if there is a problem
   Clear the i/o error.
   \ get sockaddr
   Get a sockaddr given the host.
@@ -3968,7 +3954,7 @@ To create a text:
 To create a vertex:
   Allocate memory for the vertex.
 
-To create a vertex array given a count:
+To create a vertex array given a number called count:
   Privatize the count.
   Allocate memory for the vertex array.
   Put the count into the vertex array's count.
@@ -3994,18 +3980,18 @@ To create a vertex given an x coord and a y coord:
   Put the x into the vertex's x.
   Put the y into the vertex's y.
 
-To create a winhttp request for posting to a url:
+To create a winhttp request for posting to a URL:
   Allocate memory for the winhttp request.
-  Convert the url to a url record.
+  Convert the URL to a URL record.
   Create the open handle of the winhttp request.
   If the i/o error is not blank,
     Destroy the winhttp request;
     Exit.
-  Create the connect handle of the winhttp request using the url record.
+  Create the connect handle of the winhttp request using the URL record.
   If the i/o error is not blank,
     Destroy the winhttp request;
     Exit.
-  Create the request handle of the winhttp request using the url record.
+  Create the request handle of the winhttp request using the URL record.
   If the i/o error is not blank,
     Destroy the winhttp request;
     Exit.
@@ -5161,6 +5147,7 @@ To decide if a string starts with a byte:
   Say no.
 
 To decide if a string is another string:
+  Intel $0F1F4000.
   Compare the string to the other string given the string's length and the other string's length (equal only).
 
 To decide if a string is another string or a third string:
@@ -5504,17 +5491,9 @@ To decrypt a buffer given a passphrase string: \ sets i/o error if failure
   Destroy the crypt session.
   Put the hex string into the buffer.
 
-
-
-
-
-
-
 To deselect a text:
   If the text is nil, exit.
   Put the text's caret into the text's anchor.
-
-
 
 To destroy a crypt session:
   If the crypt session is nil, exit.
@@ -5845,14 +5824,15 @@ To draw a figure with a color:
   Draw the figure with the color and the clear color.
 
 To draw a figure with some sides about some twips wide:
-  Put 1 and the side count into a fraction.
+  Put 1 and the sides into a fraction.
   Put the twips times the pizza pie divided by the sides into a segment length.
   If the sides are 4,
     Put the twips times 7/8 into the segment length. \ what is this? ***
   Loop.
     Stroke the segment length.
     Turn the fraction.
-    Add 1 to a count. if the count is the sides, break.
+    Add 1 to a count.
+    If the count is the sides, break.
   Repeat.
 
 To draw a figure with some sides some twips long;
@@ -6882,21 +6862,10 @@ To face south:
 To face west:
   Put 2880 into the context's heading.
 
-
-
-
-
-
-
-
-
-
-
-
 To fill a box with a color:
   Draw the box with the clear color and the color.
 
-To fill bytes with a byte starting at a pointer for a byte count:
+To fill bytes with a byte starting at a pointer for a number called byte count:
   Intel $8BBD0C000000. \ mov edi,[ebp+12] \ the pointer
   Intel $8B3F. \ mov edi,[edi]
   Intel $8B8D10000000. \ mov ecx,[ebp+16] \ the count
@@ -6906,7 +6875,7 @@ To fill bytes with a byte starting at a pointer for a byte count:
   Intel $FC. \ cld
   Intel $F3AA. \ rep stosb
 
-To fill a string with a byte given a count:
+To fill a string with a byte given a number called count:
   Reassign the string's first byte pointer given the count.
   Fill bytes with the byte starting at the string's first byte pointer for the count.
   Put the string's first byte pointer plus the count minus 1 into the string's last byte pointer.
@@ -7616,7 +7585,8 @@ To get a rgb pointer from a bitmapdata at a row# and a column#: \ 1 based
   Add the row# minus 1 times the bitmapdata's stride to the rgb pointer.
   Add the column# minus 1 times a rgb's magnitude to the rgb pointer.
 
-To get a rise and a run given a heading: \ see Madhava's Numbers
+To get a rise and a run given a heading:
+  \ see Madhava's Numbers
   Privatize the heading.
   Normalize the heading.
   Normalize the original heading.
@@ -7935,17 +7905,17 @@ To get a width given a string and a canvas and a font:
 To get a width given a string and a font: \ assumes memory canvas
   Get the width given the string and the memory canvas and the font.
 
-To get an x coord given a string and a box (fast - center):
+To get a number called x coord given a string and a box (fast - center):
   Get a width given the string and the memory canvas.
   Get an abca and an abcc given the string and the memory canvas.
   Put the width minus the abca minus the abcc into the width.
   Put the box's width minus the width divided by 2 minus the abca into the x.
 
-To get an x coord given a string and a box (fast - left):
+To get a number called x coord given a string and a box (fast - left):
   Get an abca given the string and the memory canvas.
   Put - the abca into the x.
 
-To get an x coord given a string and a box (fast - right):
+To get a number called x coord given a string and a box (fast - right):
   Get an abca and an abcc given the string and the memory canvas.
   Get a width given the string and the memory canvas.
   Put the width minus the abca minus the abcc into the width.
@@ -9408,7 +9378,7 @@ To limit a spot to a box:
   If the spot's y is greater than the box's bottom,
     Put the box's bottom into the spot's y.
 
-To limit some texts to a count:
+To limit some texts to a number called count:
   Put the texts' count into another count.
   Loop.
     If the other count is less than or equal to the count, exit.
@@ -9701,7 +9671,7 @@ To move a box given a fraction pair and a spot:
   Subtract the difference from the other difference.
   Move the box given the other difference.
 
-To move a box given some x twips and some y twips:
+To move a box given some numbers called x twips and some numbers called y twips:
   Add the x twips to the box's left.
   Add the y twips to the box's top.
   Add the x twips to the box's right.
@@ -9854,7 +9824,7 @@ To move an ellipse down some twips:
 To move an ellipse given a pair:
   Move the ellipse given the pair's x and the pair's y.
 
-To move an ellipse given some x twips and some y twips:
+To move an ellipse given some numbers called x twips and some numbers called y twips:
   Move the ellipse's box given the x twips and the y twips.
 
 To move an ellipse left some twips:
@@ -9894,7 +9864,7 @@ To move a line down some twips:
 To move a line given a pair:
   Move the line given the pair's x and the pair's y.
 
-To move a line given some x twips and some y twips:
+To move a line given some numbers called x twips and some numbers called y twips:
   Add the x twips to the line's start's x.
   Add the y twips to the line's start's y.
   Add the x twips to the line's end's x.
@@ -9932,7 +9902,7 @@ To move a picture down some twips:
 To move a picture given a pair:
   Move the picture given the pair's x and the pair's y.
 
-To move a picture given some x twips and some y twips:
+To move a picture given some numbers called x twips and some numbers called y twips:
   If the picture is nil, exit.
   Move the picture's box given the x twips and the y twips.
   Move the picture's uncropped box given the x twips and the y twips.
@@ -9957,7 +9927,7 @@ To move a polygon down some twips:
 To move a polygon given a pair:
   Move the polygon given the pair's x and the pair's y.
 
-To move a polygon given some x twips and some y twips:
+To move a polygon given some numbers called x twips and some numbers called y twips:
   If the polygon is nil, exit.
   Loop.
     Get a vertex from the polygon's vertices.
@@ -10119,7 +10089,7 @@ To move a spot to another spot:
 To move a spot given a pair:
   Move the spot given the pair's x and the pair's y.
 
-To move a spot given some x twips and some y twips:
+To move a spot given some numbers called x twips and some numbers called y twips:
   Add the x twips to the spot's x.
   Add the y twips to the spot's y.
 
@@ -10163,7 +10133,7 @@ To move a text down some twips:
 To move a text given a pair:
   Move the text given the pair's x and the pair's y.
 
-To move a text given some x twips and some y twips:
+To move a text given some numbers called x twips and some numbers called y twips:
   If the text is nil, exit.
   Move the text's box given the x twips and the y twips.
 
@@ -10225,7 +10195,7 @@ To move a vertex down some twips:
 To move a vertex given a pair:
   Move the vertex given the pair's x and the pair's y.
 
-To move a vertex given some x twips and some y twips:
+To move a vertex given some numbers called x twips and some numbers called y twips:
   If the vertex is nil, exit.
   Add the x twips to the vertex's x.
   Add the y twips to the vertex's y.
@@ -10452,8 +10422,8 @@ To outdent any selected rows in a text:
       Remove the first byte from the row's string.
   Repeat.
 
-To outdent a box some twips;
-To outdent a box given some twips:
+To outdent a box some numbers called twips;
+To outdent a box given some numbers called twips:
   Subtract the twips from the box's left.
   Subtract the twips from the box's top.
   Add the twips to the box's right.
@@ -10629,7 +10599,7 @@ To pick a heading:
   Pick the heading between 0 and 3839.
   Put the heading into the context's heading.
 
-To pick a letter height between some twips and some other twips:
+To pick a letter height between some numbers called twips and some numbers called other twips:
   Pick a random number between the twips and the other twips.
   Put the random number into the letter height.
   Put the random number into the context's letter height.
@@ -10685,7 +10655,7 @@ To pick a solid color:
 To pick a spot anywhere in the bottom a fraction of a box;
 To pick a spot in the bottom a fraction of a box:
   Privatize the box.
-  Put the box's height times the fraction into some twips.
+  Put the box's height times the fraction into some numbers called twips.
   Put the box's bottom minus the twips into the box's top.
   Pick the spot in the box.
 
@@ -10857,10 +10827,10 @@ To position a substring on a string:
   Intel $49. \ dec ecx
   Intel $898804000000. \ mov [eax+4],ecx \ the substring's last byte pointer
 
-To post a data string to a url and receive a response string: \ only works with http and https
+To post a data string to a URL and receive a response string: \ only works with http and https
   Clear the response.
   Clear the i/o error.
-  Create a winhttp request for posting to the url.
+  Create a winhttp request for posting to the URL.
   If the i/o error is not blank, exit.
   Send the data to the winhttp request.
   If the i/o error is not blank,
@@ -11621,6 +11591,8 @@ To put a string into another string:
   Put the pointer into the other string's first.
   Put the other string's first plus the saved length minus 1 into the other string's last.
 
+To put a string into a byte: exit.
+
 To put a string into a letter:
   Put the string's first byte pointer's target into the letter.
 
@@ -11670,6 +11642,8 @@ To put a string's width into a width:
 
 To put a substring into another substring:
   Copy bytes from the substring's whereabouts to the other substring's whereabouts for the substring's magnitude.
+
+The system is a record.
 
 To put the system's date/time into a date/time:
   Call "kernel32.dll" "GetLocalTime" with a systemtime's whereabouts.
@@ -12126,7 +12100,7 @@ To read stdin into a buffer:
 To read a string from a console:
   Read the console into the string.
 
-To read a url into a buffer:
+To read a URL into a buffer:
   \ prepare
   Clear the buffer.
   Clear the i/o error.
@@ -12140,19 +12114,19 @@ To read a url into a buffer:
   If the internet handle is 0,
     Put "Could not connect to the internet." into the i/o error;
     Exit.
-  \ internet open url
-  Privatize the url.
-  Null terminate the url.
+  \ internet open URL
+  Privatize the URL.
+  Null terminate the URL.
   Call "wininet.dll" "InternetOpenUrlA" with 
     the internet handle and 
-    the url's first and 
+    the URL's first and 
     nil and 
     0 and 
     0 and 
     0 
-    returning a url handle.
-  If the url handle is 0,
-    Put "Could not connect to url '" then the url then "'." into the i/o error;
+    returning a URL handle.
+  If the URL handle is 0,
+    Put "Could not connect to URL '" then the URL then "'." into the i/o error;
     Call "wininet.dll" "InternetCloseHandle" with the internet handle;
     Exit.
   \ read the file
@@ -12162,21 +12136,21 @@ To read a url into a buffer:
     Reassign the buffer's first given the saved length plus the buffer size.
     Put the buffer's first plus the saved length into a  pointer.
     Call "wininet.dll" "InternetReadFile" with the 
-      url handle and 
+      URL handle and 
       the pointer and 
       the buffer size and 
       a count's whereabouts 
       returning a result number.
     If the result number is 0;
-      Put "Error reading url '" then the url then "'." into the i/o error; break.
+      Put "Error reading URL '" then the URL then "'." into the i/o error; break.
     Put the pointer plus the count minus 1 into the buffer's last.
     If the count is 0, break.
   Repeat.
   \ clean up
-  Call "wininet.dll" "InternetCloseHandle" with the url handle.
+  Call "wininet.dll" "InternetCloseHandle" with the URL handle.
   Call "wininet.dll" "InternetCloseHandle" with the internet handle.
 
-To reassign a pointer given a byte count:
+To reassign a pointer given a number called byte count:
   If the pointer is nil, 
     Assign the pointer given the byte count;
     Exit.
@@ -12380,7 +12354,7 @@ To remove the last byte from a string:
 To remove the last two bytes from a string:
   Remove trailing bytes from the string given 2.
 
-To remove leading bytes from a string given a count:
+To remove leading bytes from a string given a number called count:
   Privatize the count.
   If the count is greater than the string's length,
     Clear the string;
@@ -12426,7 +12400,7 @@ To remove a thing from some things:
   Void the thing's next.
   Void the thing's previous.
 
-To remove trailing bytes from a string given a count:
+To remove trailing bytes from a string given a number called count:
   Privatize the count.
   If the count is greater than the string's length,
     Clear the string;
@@ -13248,37 +13222,37 @@ To set a path to read-write mode:
 
 
 
-To shift a byte left some bits:
+To shift a byte left some numbers called bits:
   Intel $8B8D0C000000. \ mov ecx,[ebp+12] \ the bits
   Intel $8B09. \ mov ecx,[ecx]
   Intel $8B8508000000. \ mov eax,[ebp+8] \ the byte
   Intel $D220. \ shl byte pointer [eax],ecx
 
-To shift a byte right some bits:
+To shift a byte right some numbers called bits:
   Intel $8B8D0C000000. \ mov ecx,[ebp+12] \ the bits
   Intel $8B09. \ mov ecx,[ecx]
   Intel $8B8508000000. \ mov eax,[ebp+8] \ the byte
   Intel $D228. \ shr byte pointer [eax],ecx
 
-To shift a number left some bits:
+To shift a number left some numbers called bits:
   Intel $8B8D0C000000. \ mov ecx,[ebp+12] \ the bits
   Intel $8B09. \ mov ecx,[ecx]
   Intel $8B8508000000. \ mov eax,[ebp+8] \ the number
   Intel $D320. \ shl [eax],ecx
 
-To shift a number right some bits:
+To shift a number right some numbers called bits:
   Intel $8B8D0C000000. \ mov ecx,[ebp+12] \ the bits
   Intel $8B09. \ mov ecx,[ecx]
   Intel $8B8508000000. \ mov eax,[ebp+8] \ the number
   Intel $D328. \ shr [eax],ecx
 
-To shift a wyrd left some bits:
+To shift a wyrd left some numbers called bits:
   Intel $8B8D0C000000. \ mov ecx,[ebp+12] \ the bits
   Intel $8B09. \ mov ecx,[ecx]
   Intel $8B8508000000. \ mov eax,[ebp+8] \ the wyrd
   Intel $66D320. \ shl word ptr [eax],ecx
 
-To shift a wyrd right some bits:
+To shift a wyrd right some numbers called bits:
   Intel $8B8D0C000000. \ mov ecx,[ebp+12] \ the bits
   Intel $8B09. \ mov ecx,[ecx]
   Intel $8B8508000000. \ mov eax,[ebp+8] \ the wyrd
@@ -13305,11 +13279,11 @@ To show a terminal:
   Refresh the screen given the terminal's box.
   Restore the current canvas.
 
-To shrink a box by some twips;
-To indent a box some twips;
-To indent a box by some twips;
-To indent a box some twips on every side;
-To indent a box given some twips:
+To shrink a box by some numbers called twips;
+To indent a box some numbers called twips;
+To indent a box by some numbers called twips;
+To indent a box some numbers called twips on every side;
+To indent a box given some numbers called twips:
   Add the twips to the box's left.
   Add the twips to the box's top.
   Subtract the twips from the box's right.
@@ -15995,7 +15969,7 @@ To write a byte to stdout:
 
 To write a byte without advancing:
   Put the byte into a string.
-  Write the string without advancing.
+  \Write the string without advancing.
 
 To write a flag:
   Convert the flag to a string.
@@ -16003,7 +15977,7 @@ To write a flag:
 
 To write a flag without advancing:
   Convert the flag to a string.
-  Write the string without advancing.
+  \Write the string without advancing.
 
 To write a fraction:
   Convert the fraction to a string.
@@ -16011,7 +15985,7 @@ To write a fraction:
 
 To write a fraction without advancing:
   Convert the fraction to a string.
-  Write the string without advancing.
+  \Write the string without advancing.
 
 To write a number:
   Convert the number to a string.
@@ -16284,12 +16258,12 @@ To zero a box: \ was clear a box, got confounded with "clear a box" (which shoul
   Put 0 into the box's right.
   Put 0 into the box's bottom.
 
-To zero fill a number given a count and append it to a string:
+To zero fill a number given a number called count and append it to a string:
   Convert the number to another string.
   Zero fill the other string given the count.
   Append the other string to the string.
 
-To zero fill a string given a count:
+To zero fill a string given a number called count:
   [Loop.]
     If the string's length is greater than or equal to the count, exit.
     Prepend the zero byte to the string.
