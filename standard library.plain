@@ -10338,7 +10338,7 @@ To normalize a heading:
     Add 3840 to the heading.
 
 To normalize a horizontal line:
-  If the line's end is less than the line's start,
+  If the line's end's x is less than the line's start's x,
     Swap the line's end with the line's start.
 
 To normalize a hue:
