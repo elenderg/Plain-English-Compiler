@@ -9156,7 +9156,7 @@ To insert a spot into a polygon after a vertex:
   Create another vertex given the spot.
   Insert the other vertex into the polygon's vertices after the vertex.
 
-To insert a string into another string before a byte#:
+To insert a string into another string before a number called byte#:
   If the string's length is 0, exit.
   Privatize the byte#.
   Limit the byte# to 1 and the other string's length plus 1.
